@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skoring Jemparingan</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌿 General Page Setup */
+    body {
+      font-family: "Lexend", sans-serif;
+      background: #1c1c1c; /* Background halaman tetap gelap, agar app-nya 'nyala' */
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      padding: 30px 10px;
+    }
+
+    /* 📱 Container (Tetap Putih + Border Sesuai Request) */
+    .app {
+      background: #ffffff; /* Sesuai request, background app tetap putih */
+      border-radius: 30px;
+      width: 390px;
+      max-width: 95%;
+      min-height: 800px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #ddd; /* Menambahkan border seperti yg diminta */
+    }
+
+    /* 🟩 Header section */
+    header {
+      background: #cde8d4;
+      padding: 18px 20px;
+      border-bottom: 4px solid #b2dcbf;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      margin: 0;
+      color: #1e3525;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 3px 0 0;
+      font-size: 0.9rem;
+      color: #2d4a36;
+    }
+
+    /* 👤 Profile Card */
+    .profile-card {
+      background: #eaf4ec; /* Background asli dari kodemu */
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+    }
+
+    /* INI ADALAH FOTO PROFIL KOTAK ABU-ABU */
+    .profile-img-placeholder {
+      width: 45px;
+      height: 45px;
+      border-radius: 8px;
+      background: #d8e8dd;
+      border: 1px solid #c0d5c8;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-info h3 {
+      font-size: 0.95rem;
+      margin: 0;
+      color: #1e3525;
+    }
+
+    .profile-info p {
+      font-size: 0.8rem;
+      color: #3b5c46;
+      margin: 2px 0 0;
+    }
+
+    /* INI ADALAH BADGE 'PEMULA' ABU-ABU */
+    .badge {
+      background: #ffffff; /* Ganti jadi putih */
+      color: #333333;
+      border: 1px solid #D1D1D1; /* Border abu-abu */
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* 🧩 Group Container (DIUBAH JADI KARTU PUTIH) */
+    .group {
+      background: #ffffff; /* Dijadikan kartu putih */
+      border-radius: 16px;
+      border: 1px solid #e0e6e1; /* Tetap ada border tipis */
+      padding: 15px;
+      margin: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Tambah shadow biar 'kartu'-nya ngambang */
+    }
+
+    .group-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #243a2d;
+      background: #d9ecdf;
+      border-radius: 10px;
+      padding: 4px 10px;
+      width: fit-content;
+    }
+
+    /* 🪴 Section untuk tiap Part */
+    .section {
+      background: #e6f1e9;
+      border: 2px solid #c6e0cf;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; /* Mengubah jadi flex-start agar judul rata kiri */
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #304f3b;
+      background: #d2e7d8;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    footer {
+      margin: 20px 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #607565;
+    }
+    
+
+    /*
+    ======================================================
+    ⬇️⬇️ CSS YANG HILANG (INI BAGIAN PENTINGNYA) ⬇️⬇️
+    ======================================================
+    Style untuk komponen custom-mu agar tampilannya benar
+    */
+
+    /* 1. Style untuk Kotak Display (Part 1, 3, 4) */
+    counter-display,
+    counter-display-b,
+    .combined-display { /* .combined-display dipakai di Part 3 */
+      display: block;
+      background: #FFFFFF;
+      border: 1px solid #D1D1D1;
+      border-radius: 8px;
+      padding: 12px 15px;
+      width: 100%;
+      box-sizing: border-box; /* Ini penting! */
+      font-size: 0.9rem;
+      color: #333;
+      line-height: 1.4;
+    }
+
+    /* 2. Style untuk Kontrol Tombol (Part 2, 3, 5) */
+    counter-controls,
+    counter-controls-b,
+    .combined-controls { /* .combined-controls dipakai di Part 3 */
+      display: flex;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden; /* Biar tombolnya ikut melengkung */
+    }
+
+    /* 3. Style untuk TOMBOL di dalam komponenmu */
+    /* Asumsi: komponenmu me-render <button> */
+    counter-controls button,
+    counter-controls-b button,
+    .combined-controls button {
+      flex: 1; /* Biar tombolnya bagi rata lebarnya */
+      background: #FFFFFF;
+      border: 1px solid #D1D1D1;
+      padding: 10px;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #2c2c2c;
+      cursor: pointer;
+    }
+
+    /* Mengatur border tombol + */
+    counter-controls button:first-child,
+    counter-controls-b button:first-child,
+    .combined-controls button:first-child {
+      border-right: 0.5px solid #D1D1D1;
+    }
+
+    /* Mengatur border tombol - */
+    counter-controls button:last-child,
+    counter-controls-b button:last-child,
+    .combined-controls button:last-child {
+      border-left: 0.5px solid #D1D1D1;
+    }
+
+    /* 4. Style untuk Komponen Gabungan (Part 3) */
+    combined-counter {
+      display: flex;
+      flex-direction: column;
+      gap: 10px; /* Memberi jarak antara display & tombol */
+      width: 100%;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <h1>Skoring Jemparingan</h1>
+      <p>Tugas Pengembangan UI/UX & FrontEnd</p>
+
+      <div class="profile-card">
+        <div class="profile-img-placeholder"></div>
+        
+        <div class="profile-info">
+          <h3>Melinda Annastasia Budijono</h3>
+          <p>Universitas Gadjah Mada</p>
+        </div>
+        <span class="badge">Pemula</span>
+      </div>
+    </header>
+
+    <div class="group">
+      <div class="group-title">Kelompok 1 | Part 1–3</div>
+
+      <div class="section">
+        <div class="section-title">Part 1 – Counter Display</div>
+        <counter-display id="display" title="Counter Demo" value="0"></counter-display>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Part 2 – Counter Controls</div>
+        <counter-controls id="controls"></counter-controls>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Part 3 – Combined Counter</div>
+        <combined-counter title="Counter Demo" value="0"></combined-counter>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Kelompok 2 | Part 4–5</div>
+
+      <div class="section">
+        <div class="section-title">Part 4 – Counter Display B</div>
+        <counter-display-b id="displayB" title="Counter Demo" value="0"></counter-display-b>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Part 5 – Counter Controls B</div>
+        <counter-controls-b target="displayB"></counter-controls-b>
+      </div>
+    </div>
+
+    <footer>Made with 💚 by Melinda Annastasia Budijono — UGM 2025</footer>
+  </div>
+
+  <script src="counter-display.js"></script>
+  <script src="counter-controls.js"></script>
+  <script src="combined-counter.js"></script>
+  <script src="counter-display-b.js"></script>
+  <script src="counter-controls-b.js"></script>
+
+  <script>
+    const display = document.getElementById("display");
+    const controls = document.getElementById("controls");
+
+    controls.addEventListener("count-change", (e) => {
+      display.count += e.detail.delta;
+    });
+
+  </script>
+</body>
+</html>
